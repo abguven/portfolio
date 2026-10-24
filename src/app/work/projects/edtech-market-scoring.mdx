@@ -10,7 +10,7 @@ tags: ["python", "pandas", "scikit-learn", "exploratory-data-analysis", "data-vi
 
 ## TL;DR
 
-- **The Problem:** An EdTech startup needed to identify the top international markets for expansion — out of 195 countries and 3,665 indicators covering every measurable dimension of global education from 1970 to 2100.
+- **The Problem:** An EdTech startup needed to identify the top international markets for expansion — out of 216 countries and territories and 3,665 indicators covering every measurable dimension of global education from 1970 to 2100.
 - **The Solution:** A 3-stage indicator selection pipeline (business filter → data quality filter → statistical filter) that reduced 3,665 indicators to 6 independent, business-relevant signals, then scored every country on a weighted composite index.
 - **The Impact:** 5 actionable market recommendations across two strategic profiles — one volume market and four quality markets.
 
@@ -34,7 +34,7 @@ Each country scored via a normalized weighted average (MinMaxScaler), with every
 |-----------|---------|--------|
 | `IT.NET.USER.P2` | Internet users per 100 people | **35%** — eliminatory criterion |
 | `SP.POP.TOTL` | Total population | **25%** — total addressable market |
-| `SP.POP.1564.TO.ZS` | Population ages 15–64 (%) | **15%** — future student pool |
+| `SP.POP.1564.TO.ZS` (inverted) | Share of people aged 15–64, inverted: a younger population scores higher | **15%** — future student pool |
 | `SP.POP.GROW` | Annual population growth (%) | **15%** — market dynamism |
 | `SE.COM.DURS` | Duration of compulsory education | **10%** — education culture proxy |
 
