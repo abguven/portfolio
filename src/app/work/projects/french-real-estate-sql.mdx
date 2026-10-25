@@ -32,9 +32,9 @@ Schema modeled in 3NF with SQL Power Architect, loaded via SQLAlchemy with integ
 
 **GDPR compliance by design** — Buyer name columns excluded at the pandas stage, before any data reached the database. Not a post-hoc cleanup — a deliberate pipeline design decision.
 
-**Nullable `valeur_fonciere`** — 18 NULL rows were donations and non-monetary transactions. Forcing NULL to 0 would have silently corrupted AVG() and SUM() aggregations. A `CHECK (valeur_fonciere > 0 OR valeur_fonciere IS NULL)` constraint was added at the DB level to preserve analytical integrity while keeping the data honest.
+**Nullable `valeur_fonciere`** — 18 sales had no recorded price. Forcing NULL to 0 would have silently corrupted AVG() and SUM() aggregations. A `CHECK (valeur_fonciere > 0 OR valeur_fonciere IS NULL)` constraint was added at the DB level to preserve analytical integrity while keeping the data honest.
 
-**Surface calculation centralized in SQL** — Houses and apartments use different surface metrics (`surface_locale` vs `surface_carrez`). Rather than duplicating this logic across 12 queries, a `CASE WHEN` expression inside `V_Transactions_Completes` handles it once for all consumers.
+**Surface calculation centralized in SQL** — Houses and apartments use different surface metrics (`surface_local` vs `surface_carrez`). Rather than duplicating this logic across 12 queries, a `CASE WHEN` expression inside `V_Transactions_Completes` handles it once for all consumers.
 
 ## Results (H1 2020)
 
