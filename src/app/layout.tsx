@@ -16,7 +16,7 @@ import {
 import { Footer, Header, RouteGuard, Providers } from "@/components";
 import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Analytics } from "@vercel/analytics/next";
-import { baseURL, effects, fonts, style, dataStyle, home } from "@/resources";
+import { baseURL, effects, fonts, style, dataStyle, home, person } from "@/resources";
 
 export const viewport = {
   width: "device-width",
@@ -31,6 +31,7 @@ export async function generateMetadata() {
       baseURL: baseURL,
       path: home.path,
       image: home.image,
+      author: { name: person.name, url: baseURL },
     }),
     verification: {
       google: "An5QOHwvltBjoQQLFN9EXZwVKpRqslOgzobPRPgUfEs",

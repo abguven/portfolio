@@ -49,7 +49,8 @@ const home: Home = {
   image: `/api/og/generate?title=${encodeURIComponent(`${person.name}'s Portfolio`)}`,
   label: "Home",
   title: `${person.name}'s Portfolio`,
-  description: `Portfolio website showcasing my work as a ${person.role}`,
+  // LinkedIn's Post Inspector wants at least 100 characters.
+  description: `${person.name}, ${person.role}: scalable data pipelines and architectures, from ETL to streaming to GenAI. Projects on AWS, Azure, Spark and Kafka.`,
   headline: <>Turning data complexity into business clarity</>,
   featured: {
     display: true,
@@ -76,7 +77,7 @@ const about: About = {
   path: "/about",
   label: "About",
   title: `About – ${person.name}`,
-  description: `Meet ${person.name}, ${person.role} from ${person.location}`,
+  description: `Meet ${person.name}, ${person.role} from ${person.city}`,
   tableOfContent: {
     display: true,
     subItems: false,
