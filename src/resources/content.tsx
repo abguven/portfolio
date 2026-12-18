@@ -2,9 +2,9 @@ import { About, Blog, Gallery, Home, Newsletter, Person, Social, Work } from "@/
 import { Line, Row, Text } from "@once-ui-system/core";
 
 const person: Person = {
-  firstName: "Abdulkadir",
+  firstName: "Hugo",
   lastName: "GUVEN",
-  name: `Abdulkadir GUVEN`,
+  name: `Hugo GUVEN`,
   role: "Data Engineer",
   avatar: "/images/avatar.jpg",
   email: "cv@abguven.eu",
@@ -45,7 +45,8 @@ const social: Social = [
 
 const home: Home = {
   path: "/",
-  image: "/images/og/home.jpg",
+  // Generated like the other pages: the template's home.jpg showed its demo person.
+  image: `/api/og/generate?title=${encodeURIComponent(`${person.name}'s Portfolio`)}`,
   label: "Home",
   title: `${person.name}'s Portfolio`,
   description: `Portfolio website showcasing my work as a ${person.role}`,
@@ -65,7 +66,7 @@ const home: Home = {
   },
   subline: (
     <>
-      I'm Abdulkadir, a Data Engineer building scalable pipelines and data architectures —{" "}
+      I'm Hugo, a Data Engineer building scalable pipelines and data architectures —{" "}
       from ETL to streaming to <Text as="span" size="xl" weight="strong">GenAI</Text>.
     </>
   ),
